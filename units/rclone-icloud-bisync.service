@@ -1,0 +1,13 @@
+[Unit]
+Description=Bidirectional synchronization of local iCloud mirror
+ConditionACPower=true
+ConditionPathIsMountPoint=!@LOCAL@
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 "@PROJECT@/cloud_sync_runner.py" icloud automatic
+KillSignal=SIGINT
+TimeoutStopSec=120
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

@@ -1,0 +1,17 @@
+# Use remote names from rclone.conf. Keep credentials in rclone.
+[icloud]
+local_directory = "~/iCloud"
+remote = "icloud:"
+rclone_options = [
+    "--create-empty-src-dirs", "--resilient", "--recover",
+    "--max-lock", "10m", "--checkers", "16",
+]
+
+[onedrive]
+local_directory = "~/OneDrive"
+remote = "onedrive-personal:"
+rclone_options = [
+    "--create-empty-src-dirs", "--check-access", "--max-delete", "25",
+    "--filters-file=~/.config/rclone/onedrive-bisync.filter",
+    "--disable", "ListR", "--resilient", "--recover", "--max-lock", "10m",
+]

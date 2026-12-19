@@ -1,0 +1,10 @@
+[Unit]
+Description=Manually synchronize OneDrive Personal
+Documentation=https://rclone.org/bisync/
+ConditionPathIsMountPoint=!@LOCAL@
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 "@PROJECT@/cloud_sync_runner.py" onedrive manual
+KillSignal=SIGINT
+TimeoutStopSec=2min

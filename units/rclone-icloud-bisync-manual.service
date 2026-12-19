@@ -1,0 +1,12 @@
+[Unit]
+Description=Manually synchronize the local iCloud mirror
+ConditionPathIsMountPoint=!@LOCAL@
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 "@PROJECT@/cloud_sync_runner.py" icloud manual
+KillSignal=SIGINT
+TimeoutStopSec=120
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7

@@ -1,0 +1,11 @@
+[Unit]
+Description=Run OneDrive Personal bisync every five minutes on AC power
+
+[Timer]
+OnCalendar=*:02/5
+AccuracySec=30s
+Persistent=true
+Unit=rclone-onedrive-bisync.service
+
+[Install]
+WantedBy=timers.target

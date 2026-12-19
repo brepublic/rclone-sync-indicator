@@ -1,0 +1,11 @@
+[Unit]
+Description=Bidirectional sync of OneDrive Personal
+Documentation=https://rclone.org/bisync/
+ConditionACPower=true
+ConditionPathIsMountPoint=!@LOCAL@
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 "@PROJECT@/cloud_sync_runner.py" onedrive automatic
+KillSignal=SIGINT
+TimeoutStopSec=2min

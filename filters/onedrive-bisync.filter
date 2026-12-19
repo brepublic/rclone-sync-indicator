@@ -1,0 +1,2 @@
+# Exclude OneDrive Personal Vault because Microsoft Graph cannot list it reliably
+- /Personal Vault/

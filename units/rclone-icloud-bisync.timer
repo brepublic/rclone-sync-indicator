@@ -1,0 +1,12 @@
+[Unit]
+Description=Run iCloud bisync every fifteen minutes on AC power
+
+[Timer]
+OnBootSec=2min
+OnCalendar=*:0/15
+AccuracySec=30s
+Persistent=true
+Unit=rclone-icloud-bisync.service
+
+[Install]
+WantedBy=timers.target
